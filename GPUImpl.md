@@ -1,5 +1,5 @@
 # GPU
-This is the default GPU context available through the [GPU Peripheral](GPUExt), [Image.gpuDraw](LuaImage#gpudraw) or [createWindow](#createwindow-x-y-w-h) functions
+This is the default GPU context available through the [GPU Peripheral](GPUExt), [Image.gpuDraw](LuaImage#gpudraw) or [createWindow](GPUImpl#createwindowx-y-w-h) functions
 
 ## Color
 Color values can be entered in multiple ways:
