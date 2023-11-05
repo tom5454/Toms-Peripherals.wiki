@@ -1,70 +1,84 @@
 # GPU3D
-## glDirLight
+A special GPU context capable of drawing 3D scenes. Use the [render](#render) function to finish drawing the current frame.  
+Don't forget the [sync](#sync) to send the output buffer to the default GPU context.
+
+## glDirLight(x, y, z)
 
 
-## glFrustum
+## glFrustum(fov, zNear, zFar)
 
 
-## render
+## render()
+Render the 3D scene into the window buffer.
+
+## glVertex(x, y, z)
 
 
-## glVertex
+## glTexCoord(u, v)
 
 
-## glTexCoord
+## glPushMatrix()
 
 
-## glPushMatrix
+## glBegin([mode])
 
 
-## glBegin
+## glColor(color)
 
 
-## glColor
+## glLoadIdentity()
 
 
-## glLoadIdentity
+## glTranslate(x, y, z)
 
 
-## glTranslate
+## glPopMatrix()
 
 
-## glPopMatrix
+## glEnd()
 
 
-## glEnd
+## glDeleteTextures(ids...)
 
 
-## glDeleteTextures
+## glDisable(id)
 
 
-## glDisable
+## glGenTextures([num])
 
 
-## glGenTextures
+## glScale(x, y, z)
 
 
-## glScale
+## glRotate(angle, x, y, z)
 
 
-## glRotate
+## glEnable(id)
 
 
-## glEnable
+## glBindTexture(id)
 
 
-## glBindTexture
+## glTexImage(image)
 
 
-## glTexImage
+## sync()
+Sync the [Window](GPUImpl#window)
+
+## clear()
 
 
-## sync
+## getBounds()
 
 
-## clear
+## getConstants()
+Return all constants
 
-
-## getBounds
-
-
+```lua
+local glc = {}
+local allConst = { gl.getConstants() }
+for i=1,#allConst/2 do
+	glc[allConst[i * 2 - 1]] = allConst[i * 2]
+end
+-- Usage example: glc.GL_TEXTURE_2D
+```

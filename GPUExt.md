@@ -11,3 +11,5 @@ Sets the resolution for all of the individual screen blocks
 ## getSize()
 Returns the screen size, in pixels, in blocks and the resolution multiplier
 
+### sync()
+Update all of the screens from the internal buffer.

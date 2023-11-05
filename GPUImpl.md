@@ -1,5 +1,5 @@
 # GPU
-This is the default GPU context available through the [GPU Peripheral](GPUExt), [Image.gpuDraw](LuaImage#gpudraw) or [createWindow](GPUImpl#createwindowx-y-w-h) functions
+This is the default GPU context available through the [GPU Peripheral](GPUExt), [Image.gpuDraw](LuaImage#gpudraw) or [createWindow](GPUImpl#createwindowx-y-w-h) function.
 
 ## Color
 Color values can be entered in multiple ways:
@@ -12,6 +12,22 @@ The GPU Peripheral has an internal buffer for processing called `VRAM`.
 Every operation that works with large amount of data uses this buffer.  
 The maximum size of this buffer is configurable in the mod's config file with the `maxVRAMSize` setting.  
 _It has nothing to do with the actual VRAM of the computer_
+
+## Window
+Windows are a separate GPU context that can be moved, hidden or resized.  
+Each window has it's own internal buffer, so it uses VRAM based on it's size.  
+The buffer can be drawn using the [sync](#sync) function.  
+Multiple windows can be layered on top of each other by changing the order of the sync calls.  
+
+### createWindow(x, y, w, h)
+Create a window with a normal GPU context
+
+### createWindow3D(x, y, width, height)
+Create a window with a 3D GPU context  
+See [GPU3D](GPU3D)
+
+### sync()
+Draw the window buffer into the parent context or update the monitors on the [GPU Peripheral](GPUExt).
 
 ## Utility functions
 
@@ -35,7 +51,7 @@ Creates an [image](LuaImage) with an unpacked `ARGB` pixels buffer
 Returns the maximum available [VRAM](#vram)
 
 ### getBounds()
-Returns the Window object if the context was created using [createWindow](#createwindow-x-y-w-h)
+Returns the [Window bounds](Rect) object if the context was created using [createWindow](#window)
 
 ### getSize()
 Returns the context size in pixels
@@ -69,7 +85,7 @@ Returns the context size in pixels
 ### drawChar(x, y, char, [text color], [bg color], [size])
 
 
-### createWindow3D(x, y, width, height)
+
 
 
 ### clearChars()
@@ -87,7 +103,7 @@ Returns the context size in pixels
 ### addNewChar(char, width, char data...x16)
 
 
-### createWindow(x, y, w, h)
+
 
 
 ### getTextLength(text, [size], [padding])
@@ -97,9 +113,6 @@ Returns the context size in pixels
 
 
 ### setFontDefaultCharID(id)
-
-
-### sync()
 
 
 ### fill(color)
