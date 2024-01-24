@@ -59,13 +59,13 @@ Returns the context size in pixels
 ## Graphics functions
 
 ### filledRectangle(x, y, width, height, color)
-
+Draw filled rectangle
 
 ### rectangle(x, y, width, height, color)
-
+Draw a rectangle outline
 
 ### lineS(x1, y1, x2, y2, color)
-
+Draw a smooth line between two points
 
 ### setFont(name)
 
@@ -85,9 +85,6 @@ Returns the context size in pixels
 ### drawChar(x, y, char, [text color], [bg color], [size])
 
 
-
-
-
 ### clearChars()
 
 
@@ -103,9 +100,6 @@ Returns the context size in pixels
 ### addNewChar(char, width, char data...x16)
 
 
-
-
-
 ### getTextLength(text, [size], [padding])
 
 
@@ -115,8 +109,8 @@ Returns the context size in pixels
 ### setFontDefaultCharID(id)
 
 
-### fill(color)
-
+### fill([color])
+Fills the whole window to a single color, color value defaults to black.
 
 ### line(x1, y1, x2, y2, color)
-
+Draw a line between two points

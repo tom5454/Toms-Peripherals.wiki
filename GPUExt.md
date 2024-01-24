@@ -13,3 +13,9 @@ Returns the screen size, in pixels, in blocks and the resolution multiplier
 
 ### sync()
 Update all of the screens from the internal buffer.
+
+## Events
+
+### tm_monitor_touch
+Params: x, y, sneaking  
+Player clicked on the monitor
